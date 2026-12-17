@@ -165,8 +165,11 @@ jobs:
           mkdir -p pkg/USRDIR
           make_self_npdrm snake.elf pkg/USRDIR/EBOOT.BIN $ID
           cp $PS3DEV/bin/ICON0.PNG pkg/ || true
-          sfo.py --title "Snake" --appid SNAKE0001 -f $PS3DEV/bin/sfo.xml pkg/PARAM.SFO
-          pkg.py --contentid $ID pkg/ snake.pkg
+          ls $PS3DEV/bin
+          SFO=$(command -v sfo.py || command -v sfo)
+          PKG=$(command -v pkg.py || command -v pkg)
+          $SFO --title "Snake" --appid SNAKE0001 -f $PS3DEV/bin/sfo.xml pkg/PARAM.SFO
+          $PKG --contentid $ID pkg/ snake.pkg
           EOF
 
       - name: Build PKG
